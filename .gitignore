@@ -1,0 +1,121 @@
+# ============================================================
+# vlmkv — 简易 VLM 系统与 KV Cache 管理模块
+# 环境：PyCharm + conda（SDK 名 vlmkv，环境位于 conda 安装目录下，不在仓库内）
+# ============================================================
+
+# ---------- Python 字节码与构建产物 ----------
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+sdist/
+wheels/
+*.egg-info/
+*.egg
+MANIFEST
+pip-wheel-metadata/
+share/python-wheels/
+
+# 由 Cython / 扩展模块产生的调试信息
+cython_debug/
+
+# PyInstaller 输出
+*.spec
+
+# ---------- 虚拟环境（conda 环境在项目外，此处仅防误建） ----------
+.venv/
+venv/
+ENV/
+env/
+.conda/
+conda-meta/
+python.exe
+pythonw.exe
+pyvenv.cfg
+
+# 注：environment.yml / requirements.txt 是依赖声明，应当纳入版本控制，不要忽略。
+
+# ---------- PyCharm / JetBrains IDE ----------
+.idea/
+*.iml
+*.ipr
+*.iws
+
+# 若希望团队共享解释器与编码设置，可改为保留部分文件：
+# .idea/*
+# !.idea/vcs.xml
+# !.idea/misc.xml
+# !.idea/modules.xml
+
+# ---------- 其他编辑器与系统文件 ----------
+.vscode/
+*.swp
+*.swo
+*~
+.idea_modules/
+.history/
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+.DS_Store
+._*
+
+# ---------- 测试、类型检查、静态分析缓存 ----------
+.pytest_cache/
+.cache/
+.coverage
+.coverage.*
+coverage.xml
+htmlcov/
+.tox/
+.nox/
+.hypothesis/
+.mypy_cache/
+.dmypy.json
+dmypy.json
+.ruff_cache/
+.pyre/
+.pytype/
+
+# ---------- Jupyter（若用 notebook 做预研） ----------
+.ipynb_checkpoints/
+*.ipynb_checkpoints/
+
+# ---------- 本项目的运行期产物 ----------
+# 日志
+*.log
+logs/
+
+# 数值计算导出的大件中间结果（张量、缓存快照、权重）
+*.npy
+*.npz
+*.bin
+*.pkl
+*.pickle
+*.joblib
+*.h5
+*.hdf5
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+*.onnx
+
+# 实验原始数据与结果图：由 experiments/ 生成，不作为源码提交。
+# 目录本身用 .gitkeep 占位，故需要显式放行。
+/data/*
+!/data/.gitkeep
+/fig/*
+!/fig/.gitkeep
+/report/_build/
+
+# 若某次实验数据需要归档（例如报告引用的那一份），
+# 用 git add -f data/raw.csv 强制加入，或删去上面 /data/* 两行。
