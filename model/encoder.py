@@ -1,6 +1,6 @@
 import numpy as np
-from utils import _attention
-from utils import _layernorm
+from utils import attention
+from utils import layernorm
 from config import *
 
 D_MODEL = cfg_encoder_dim
@@ -34,10 +34,10 @@ class VisionEncoder:
     def encode(self, x):
         x = x @ self.embed
         for L in self.layers:
-            x = x + _attention(_layernorm(x, L["ln1_g"], L["ln1_b"]),
+            x = x + attention(layernorm(x, L["ln1_g"], L["ln1_b"]),
                                L["wq"], L["wk"], L["wv"], L["wo"],
                                HEADS, D_HEAD)
-            z = _layernorm(x, L["ln2_g"], L["ln2_b"])
+            z = layernorm(x, L["ln2_g"], L["ln2_b"])
             z = np.maximum(z @ L["w1"] + L["b1"], 0)
             x = x + z @ L["w2"] + L["b2"]
         return x

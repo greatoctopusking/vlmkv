@@ -1,6 +1,6 @@
 import numpy as np
 
-def _attention(x, wq, wk, wv, wo, heads, d_head, mask=None):
+def attention(x, wq, wk, wv, wo, heads, d_head, mask=None):
     n = x.shape[0]
 
     if mask is None:
@@ -17,7 +17,7 @@ def _attention(x, wq, wk, wv, wo, heads, d_head, mask=None):
     out = w @ V
     return out.transpose(1, 0, 2).reshape(n, heads * d_head) @ wo
 
-def _layernorm(x, g, b, eps=1e-5):
+def layernorm(x, g, b, eps=1e-5):
     mean = x.mean(axis=-1, keepdims=True)
     var = x.var(axis=-1, keepdims=True)
     return (x - mean) / np.sqrt(var + eps) * g + b
