@@ -2,11 +2,12 @@ import numpy as np
 
 from utils import _attention
 from utils import _layernorm
+from config import *
 
-LAYERS = 6
-D_MODEL = 256
-HEADS = 8
-D_HEAD = 32
+LAYERS = cfg_decoder_layers
+D_MODEL = cfg_decoder_dim
+HEADS = cfg_decoder_heads
+D_HEAD = D_MODEL // HEADS
 
 def build_mask(L, V):
     mask = np.zeros((L, L), dtype=np.float32)
@@ -18,7 +19,7 @@ def build_mask(L, V):
     return mask
 
 class Decoder:
-    def __init__(self, embedder, seed=42, scale=0.02, max_new=8):
+    def __init__(self, embedder, seed=cfg_seed, scale=cfg_scale, max_new=cfg_max_new):
         self.embedder = embedder
         self.max_new = max_new
         rng = np.random.RandomState(seed)

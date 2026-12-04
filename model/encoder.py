@@ -1,14 +1,15 @@
 import numpy as np
 from utils import _attention
 from utils import _layernorm
+from config import *
 
-D_MODEL = 192
-HEADS = 4
-LAYERS = 4
+D_MODEL = cfg_encoder_dim
+HEADS = cfg_encoder_heads
+LAYERS = cfg_encoder_layers
 D_HEAD = D_MODEL // HEADS
 
 class VisionEncoder:
-    def __init__(self, d_patch, seed=42, scale=0.02):
+    def __init__(self, d_patch, seed=cfg_seed, scale=cfg_scale):
         rng = np.random.RandomState(seed)
         self.embed = rng.randn(d_patch, D_MODEL).astype(np.float32) * scale
         self.layers = []

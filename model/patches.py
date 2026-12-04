@@ -1,8 +1,9 @@
 import numpy as np
+from config import *
 
-IMG_SIZE = 224
-PATCH_GRID = 16
-PATCH_SIZE = IMG_SIZE // PATCH_GRID
+IMG_SIZE = cfg_img_size
+PATCH_GRID = cfg_patch_grid
+PATCH_SIZE = cfg_patch_size
 NUM_VTOKENS = PATCH_GRID ** 2
 D_PATCH = PATCH_SIZE ** 2
 

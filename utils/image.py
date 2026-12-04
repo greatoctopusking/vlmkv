@@ -1,6 +1,7 @@
 import numpy as np
+from config import *
 
-IMG_SIZE = 224
+IMG_SIZE = cfg_img_size
 
 def generate_image(img_id, size=IMG_SIZE):
     kind = img_id % 3
